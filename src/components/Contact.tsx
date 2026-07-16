@@ -10,12 +10,12 @@ export default function Contact() {
             <br />
             simulation, systems, or scale?
             <br />
-            <a href="mailto:hello@jordanfx.com">Let&apos;s talk →</a>
+            <a href="mailto:jwalkervfx@gmail.com">Let&apos;s talk →</a>
           </h2>
         </Reveal>
         <Reveal className="contact-row">
           <div className="contact-links">
-            <a href="mailto:hello@jordanfx.com">Email</a>
+            <a href="mailto:jwalkervfx@gmail.com">Email</a>
             <a href="#">LinkedIn</a>
             <a href="#">ArtStation</a>
             <a href="#">GitHub</a>

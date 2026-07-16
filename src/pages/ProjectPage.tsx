@@ -98,7 +98,7 @@ export default function ProjectPage() {
 
       <div className="project-footer mono">
         <span>Atlanta, GA — Open to Vancouver / Montreal / Remote</span>
-        <a href="mailto:hello@jordanfx.com">hello@jordanfx.com</a>
+        <a href="mailto:jwalkervfx@gmail.com">jwalkervfx@gmail.com</a>
       </div>
     </>
   )

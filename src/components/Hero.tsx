@@ -187,7 +187,7 @@ export default function Hero() {
           </div>
           <div className="hero-meta-item">
             <div className="k">Toolset</div>
-            <div className="v">Houdini · Cinema 4D · Redshift · Python</div>
+            <div className="v">Houdini · Maya · Nuke · Python</div>
           </div>
           <div className="hero-meta-item">
             <div className="k">Based</div>

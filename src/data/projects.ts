@@ -198,10 +198,13 @@ export const labProjects: LabProject[] = [
 ]
 
 export const studios: { name: string; role: string }[] = [
-  { name: 'Sony Pictures Imageworks', role: 'FX Artist' },
-  { name: 'Framestore', role: 'FX Artist' },
-  { name: 'MPC', role: 'FX Artist' },
-  { name: 'Whiskytree', role: 'FX Artist' },
+  { name: 'Whiskytree VFX', role: 'Senior FX Artist (Contract)' },
+  { name: 'Sony Pictures Imageworks', role: 'Senior FX Artist (Contract)' },
+  { name: 'FuseFX', role: 'FX Artist' },
+  { name: 'Crafty Apes', role: 'FX Artist (Contract)' },
+  { name: 'Moving Picture Company', role: 'FX Artist (Contract)' },
+  { name: 'Encore VFX', role: 'FX Artist (Contract)' },
+  { name: 'Framestore', role: 'CG Intern' },
 ]
 
 export const skills: string[] = [
@@ -215,3 +218,219 @@ export const skills: string[] = [
 
 export const VIMEO_FX_REEL_ID = '438942927'
 export const VIMEO_MOTION_REEL_ID = '' // set this to enable the Motion Reel button
+
+export interface PlayProject {
+  id: string
+  title: string
+  year: string
+  status: 'Live' | 'In Progress' | 'Archived' | 'Prototype'
+  description: string
+  tags: string[]
+  gradient: string
+  /** Subfolder name under public/personal_projects/ */
+  dir?: string
+  /** Filename inside the thumbnail/ subfolder */
+  thumbnail?: string
+  /** Additional media filenames at the project dir root */
+  media?: string[]
+  url?: string
+}
+
+export const playProjects: PlayProject[] = [
+  {
+    id: 'return-of-the-she-king',
+    title: 'Return of the She-King',
+    year: '2024',
+    status: 'Archived',
+    description:
+      'Self-directed cinematic FX piece. Destruction, crowd, and atmosphere simulation work produced independently — an end-to-end production exercise from concept through final comp.',
+    tags: ['Houdini', 'Destruction', 'Crowd Sim', 'Nuke', 'Comp'],
+    gradient: 'linear-gradient(135deg,#0F0F1F 0%,#12151C 55%,#1A1A3D 100%)',
+    dir: 'she_king',
+    thumbnail: "return_of_the_she-king_v2 (1080p).mp4",
+    media: [
+      'desertTemple_beauty_test.v1.webp',
+      'desertTemple_beauty_test.v2.webp',
+      'desertTemple_beauty_test.v3.webp',
+      'desertTemple_opt.v1.gif',
+      'explosionMain_opt.v1.gif',
+      'explosionMain_opt.v2.gif',
+      'explosion_opt.v3.gif',
+      'img_001.webp',
+      'img_002.webp',
+      'img_003.webp',
+      'img_004.webp',
+      'laser.v1.gif',
+      'laser_test_v1.gif',
+    ],
+  },
+  {
+    id: 'dragons-breath',
+    title: "Dragon's Breath",
+    year: '2024',
+    status: 'Archived',
+    description:
+      'Personal FX short exploring large-scale fire and smoke simulation — volumetric pyro work built without a brief, purely to push solver limits and experiment with temperature-driven color variation.',
+    tags: ['Houdini', 'Pyro', 'Volumetrics', 'Karma'],
+    gradient: 'linear-gradient(135deg,#1A0F00 0%,#12151C 55%,#3D2000 100%)',
+    dir: 'dragons_breath',
+    thumbnail: "dragon's_breath_v1 (1080p).mp4",
+    media: [
+      'dragons_breath_001.gif',
+      'dragons_breath_002.gif',
+      'dragons_breath_003.gif',
+    ],
+  },
+  {
+    id: 'freedom-delivery',
+    title: 'Freedom Delivery',
+    year: '2024',
+    status: 'Archived',
+    description:
+      'Full-pipeline personal short covering modeling, lookdev, FX, and comp. End-to-end production exercise built independently across all departments.',
+    tags: ['Houdini', 'Modeling', 'Lookdev', 'FX', 'Comp', 'Nuke'],
+    gradient: 'linear-gradient(135deg,#0A1A10 0%,#12151C 55%,#0F2D18 100%)',
+    dir: 'freedom_delivery',
+    thumbnail: 'freedom_delivery_comp_process_001_v1.gif',
+    media: [
+      'freedom_delivery_fx_process_001_v1.gif',
+      'freedom_delivery_lookdev_process_001_v2.gif',
+      'freedom_delivery_mdl_process_001.gif',
+      'freedom_delivery_mdl_process_002.gif',
+      'freedom_delivery_mdl_process_003.gif',
+      'freedom_delivery_mdl_process_004.gif',
+    ],
+  },
+  {
+    id: 'skyscraper-destruction',
+    title: 'Skyscraper Destruction',
+    year: '2024',
+    status: 'Archived',
+    description:
+      'Large-scale building collapse simulation — procedural destruction and debris systems with secondary dust and smoke volumes, built as a solver stress-test.',
+    tags: ['Houdini', 'Destruction', 'RBD', 'Pyro', 'Procedural'],
+    gradient: 'linear-gradient(135deg,#1A1410 0%,#12151C 55%,#2E2010 100%)',
+    dir: 'skyscraper_destruction',
+    thumbnail: 'building_collapse_001_v1.mp4',
+    media: [],
+  },
+  {
+    id: 'non-time-dependent-infection',
+    title: 'Non-Time-Dependent Infection Solver',
+    year: '2024',
+    status: 'Prototype',
+    description:
+      'A custom Houdini infection solver that spreads based on geometry proximity rather than simulation time — useful for art-directable growth patterns that bypass frame-order dependencies.',
+    tags: ['Houdini', 'VEX', 'Solver', 'Procedural', 'Tools'],
+    gradient: 'linear-gradient(135deg,#0A1A0F 0%,#12151C 55%,#0F2E1A 100%)',
+    dir: 'non_time_dependent_infection',
+    thumbnail: 'infectionSolver_examples_001.gif',
+    media: [
+      'non_timeDependent_infectionSolver_001.gif',
+    ],
+  },
+  {
+    id: 'radial-basis-function-interpolation',
+    title: 'Radial Basis Function Interpolation',
+    year: '2024',
+    status: 'Prototype',
+    description:
+      'VEX implementation of radial basis function interpolation inside Houdini — built to explore smooth, scattered-data interpolation for driving deformations and attribute blending.',
+    tags: ['Houdini', 'VEX', 'Math', 'Tools', 'Procedural'],
+    gradient: 'linear-gradient(135deg,#0F1020 0%,#12151C 55%,#1A1A3A 100%)',
+    dir: 'radial_basis_function_interpolation',
+    thumbnail: 'radial_basis_functions_houdini_implementation.mp4',
+    media: [
+      'rbf_img_001.webp',
+      'vex_scroll_gif.gif',
+      'vex_scroll_gif_002.gif',
+    ],
+  },
+  {
+    id: 'unreal-lighting-experimentation',
+    title: 'Unreal Lighting Experimentation',
+    year: '2024',
+    status: 'Prototype',
+    description:
+      'Lighting studies in Unreal Engine — experimenting with Lumen GI, HDRI setups, and dynamic light rigs to understand real-time rendering as a lookdev and previs tool.',
+    tags: ['Unreal Engine', 'Lumen', 'Lighting', 'Lookdev', 'Real-time'],
+    gradient: 'linear-gradient(135deg,#0F1518 0%,#12151C 55%,#102028 100%)',
+    dir: 'unreal_lighting_experimentation',
+    thumbnail: 'lighting_001.gif',
+    media: [
+      'lighting_002.gif',
+      'lighting_003.gif',
+    ],
+  },
+  {
+    id: 'emptied-pockets',
+    title: 'Emptied Pockets',
+    year: '2024',
+    status: 'Archived',
+    description:
+      'Personal animation project.',
+    tags: ['Houdini', 'Animation'],
+    gradient: 'linear-gradient(135deg,#181218 0%,#12151C 55%,#2A1F2A 100%)',
+    dir: 'emptied_pockets',
+    thumbnail: 'emptied_pockets_001.gif',
+    media: [],
+  },
+  {
+    id: 'tesseract',
+    title: 'Tesseract',
+    year: '2023',
+    status: 'Archived',
+    description:
+      'Abstract motion piece exploring fourth-dimensional geometry. Procedural unfolding and rotation of a hypercube — built as an exercise in mathematical art direction.',
+    tags: ['Houdini', 'VEX', 'Procedural', 'Abstract', 'Karma'],
+    gradient: 'linear-gradient(135deg,#0A0F2B 0%,#12151C 55%,#101A3D 100%)',
+    dir: 'tesseract',
+    thumbnail: 'tesseract.webp',
+    media: [],
+  },
+  {
+    id: 'coca-cola',
+    title: 'Coca-Cola',
+    year: '2023',
+    status: 'Archived',
+    description:
+      'Personal product animation project built around the Coca-Cola brand. Liquid pour and carbonation simulation work — exploring fluid dynamics and product lighting outside of client constraints.',
+    tags: ['Houdini', 'FLIP', 'Product Animation', 'Cinema 4D'],
+    gradient: 'linear-gradient(135deg,#2B0A0A 0%,#12151C 55%,#4A1010 100%)',
+    dir: 'coca_cola',
+    thumbnail: 'coca_cola.mov',
+    media: [],
+  },
+  {
+    id: 'car-destruction',
+    title: 'Car Destruction',
+    year: '2024',
+    status: 'Archived',
+    description:
+      'Vehicle destruction simulation — RBD constraints and secondary debris work, exploring high-speed impact dynamics and realistic crumple behavior.',
+    tags: ['Houdini', 'RBD', 'Destruction', 'Constraints'],
+    gradient: 'linear-gradient(135deg,#1A1010 0%,#12151C 55%,#2E1A0A 100%)',
+    dir: 'car_destruction',
+    thumbnail: 'crash_banner.gif',
+    media: [
+      'crash.gif',
+      'crash_002.gif',
+    ],
+  },
+  {
+    id: 'entry',
+    title: 'Entry — CS2 Demo Analytics',
+    year: '2024',
+    status: 'Live',
+    description:
+      'Full-stack tool for parsing Counter-Strike 2 demo files into interactive heatmaps and match breakdowns. Python backend parses raw demo data into SQLite; React + D3 front end renders per-round kill maps and economic trend charts.',
+    tags: ['FastAPI', 'React', 'TypeScript', 'D3', 'SQLite'],
+    gradient: 'linear-gradient(135deg,#0F1A2B 0%,#12151C 55%,#1A3A5C 100%)',
+    dir: 'entry',
+    thumbnail: 'weapons.png',
+    media: [
+      'entry-demo-001.gif',
+      'maps.png',
+    ],
+  },
+]
