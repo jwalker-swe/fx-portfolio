@@ -50,7 +50,7 @@ export const filmProjects: FilmProject[] = [
     studio: '2023 — Feature Film',
     description:
       'Large-scale ocean and underwater fluid simulation work, contributing FLIP-based water surfacing and interaction dynamics across hero sequences.',
-    tags: ['Fluid Sim', 'FLIP', 'Ocean FX'],
+    tags: ['Atmospheics', 'Pyro/Volume Simulations', 'Particle Simulations', 'Magic Effects'],
     gradient: 'linear-gradient(135deg,#0F3B45 0%,#12151C 55%,#1D6E63 100%)',
     posterFile: 'the-little-mermaid.webp',
   },
@@ -61,7 +61,7 @@ export const filmProjects: FilmProject[] = [
     studio: '2024 — Sony Pictures Imageworks',
     description:
       "Simulation and effects work supporting the film's supernatural set pieces, spanning volumetric energy, ice, and destruction FX.",
-    tags: ['Pyro', 'Destruction', 'Volumetrics'],
+    tags: ['Particle Simulations', 'Atmospherics', 'Pyro Simulations', 'Magic Effects'],
     gradient: 'linear-gradient(135deg,#1C1418 0%,#12151C 55%,#5A2A16 100%)',
     posterFile: 'ghost-busters.webp',
   },
@@ -72,7 +72,7 @@ export const filmProjects: FilmProject[] = [
     studio: 'Feature / Series',
     description:
       'Effects simulation supporting action-driven sequences, blending practical reference with procedural destruction and atmosphere.',
-    tags: ['Destruction', 'Atmosphere', 'Comp Integration'],
+    tags: ['Multi-material Rigid Body Simulations', 'Atmospherics', 'Pyro/Volume Simulations'],
     gradient: 'linear-gradient(135deg,#151A22 0%,#12151C 55%,#2A2F3D 100%)',
     posterFile: 'mr-and-mrs-smith.webp',
   },
@@ -209,7 +209,16 @@ export const studios: { name: string; role: string }[] = [
 
 export const skills: string[] = [
   'Houdini',
-  'FLIP / Pyro Solvers',
+  'Maya',
+  'Nuke',
+  'Fluid Simulation',
+  'Pyro Simulation',
+  'Rigid Body Dynamics',
+  'Particle Simulation',
+  'Cloth Simulation',
+  '3D Motion Design',
+  'Procedural Effects',
+  'Procedural Modeling',
   'Python',
   'Pipeline Tooling',
   'Procedural Systems',
@@ -244,7 +253,7 @@ export const playProjects: PlayProject[] = [
     status: 'Archived',
     description:
       'Self-directed cinematic FX piece. Destruction, crowd, and atmosphere simulation work produced independently — an end-to-end production exercise from concept through final comp.',
-    tags: ['Houdini', 'Destruction', 'Crowd Sim', 'Nuke', 'Comp'],
+    tags: ['Houdini', 'Maya', 'Nuke', 'Rigid Body Simulations', 'Pyro/Volume Simulations', 'Atmospherics', 'Particle Simulations', 'Environment Modeling', 'Comp'],
     gradient: 'linear-gradient(135deg,#0F0F1F 0%,#12151C 55%,#1A1A3D 100%)',
     dir: 'she_king',
     thumbnail: "return_of_the_she-king_v2 (1080p).mp4",
@@ -271,7 +280,7 @@ export const playProjects: PlayProject[] = [
     status: 'Archived',
     description:
       'Personal FX short exploring large-scale fire and smoke simulation — volumetric pyro work built without a brief, purely to push solver limits and experiment with temperature-driven color variation.',
-    tags: ['Houdini', 'Pyro', 'Volumetrics', 'Karma'],
+    tags: ['Houdini', 'Maya', 'Pyro/Volume Simulations', 'Procedural Destruction', 'Karma', 'Layout'],
     gradient: 'linear-gradient(135deg,#1A0F00 0%,#12151C 55%,#3D2000 100%)',
     dir: 'dragons_breath',
     thumbnail: "dragon's_breath_v1 (1080p).mp4",
@@ -288,7 +297,7 @@ export const playProjects: PlayProject[] = [
     status: 'Archived',
     description:
       'Full-pipeline personal short covering modeling, lookdev, FX, and comp. End-to-end production exercise built independently across all departments.',
-    tags: ['Houdini', 'Modeling', 'Lookdev', 'FX', 'Comp', 'Nuke'],
+    tags: ['Houdini', 'Maya', 'Nuke', 'Modeling', 'Lookdev', 'FX', 'Comp', 'Nuke'],
     gradient: 'linear-gradient(135deg,#0A1A10 0%,#12151C 55%,#0F2D18 100%)',
     dir: 'freedom_delivery',
     thumbnail: 'freedom_delivery_comp_process_001_v1.gif',
