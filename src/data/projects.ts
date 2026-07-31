@@ -12,7 +12,7 @@ export interface FilmProject {
 export interface PosterEntry {
   file: string
   title: string
-  type: 'Feature Film' | 'TV Series'
+  type: 'Feature Film' | 'TV Series' | 'Live Event'
 }
 
 export interface MediaTile {
@@ -39,6 +39,7 @@ export interface LabProject {
   status: string
   title: string
   description: string
+  link: string | null
   params: { label: string; value: string }[]
 }
 
@@ -95,6 +96,7 @@ export const posters: PosterEntry[] = [
   { file: 'the-fall-of-the-house-of-usher.webp', title: 'The Fall of the House of Usher', type: 'TV Series' },
   { file: 'the-staircase.webp', title: 'The Staircase', type: 'TV Series' },
   { file: "class-of-09.webp", title: "Class of '09", type: 'TV Series' },
+  { file: "kevin-chesney-las-vegas-sphere.webp", title: "Kevin Chesney Live at Sphere Las Vegas", type: 'Live Event'},
 ]
 
 // Ordered list — order here determines prev/next cycling on project pages.
@@ -165,6 +167,7 @@ export const labProjects: LabProject[] = [
     title: 'FLIP Beach Wave Pipeline',
     description:
       'A procedural pipeline for generating breaking beach waves, working through interior mesh integrity issues in the surfacing pass to get clean, production-ready meshes off a raw particle sim.',
+	link: null,
     params: [
       { label: 'SOLVER', value: 'FLIP' },
       { label: 'SURFACE', value: 'PARTICLE FLUID SURFACE' },
@@ -177,6 +180,7 @@ export const labProjects: LabProject[] = [
     title: 'Procedural Tree Growth',
     description:
       "A Houdini growth toolset inspired by Weta's Lumberjack, exploring space colonization against explicit light-rig approaches for believable branching structure.",
+	link: null,
     params: [
       { label: 'METHOD', value: 'SPACE COLONIZATION' },
       { label: 'MILESTONE', value: '01 / 07' },
@@ -189,6 +193,7 @@ export const labProjects: LabProject[] = [
     title: 'Entry — CS2 Demo Analytics',
     description:
       'A full-stack analytics tool for Counter-Strike 2 demo files, pairing a Python parsing backend with a React front end for interactive heatmaps and match breakdowns.',
+	link: 'https://github.com/jwalker-swe/entry',
     params: [
       { label: 'STACK', value: 'FASTAPI / REACT / TS' },
       { label: 'DATA', value: 'DEMOPARSER2 → SQLITE' },
@@ -243,9 +248,28 @@ export interface PlayProject {
   /** Additional media filenames at the project dir root */
   media?: string[]
   url?: string
+  /** Optional Vimeo Video ID or Vimeo Embed URL */
+  vimeoId?: string
 }
 
 export const playProjects: PlayProject[] = [
+  {
+	  id: 'kenny-chesney-las-vegas-sphere-2026',
+	  title: "Large-Scale Waterfall FX Simulations | Kenny Chesney Live at Sphere Las Vegas",
+	  year: '2026',
+	  status: 'Archived',
+	  description:
+		  "Project: Opeining sequence for Kenny Chesney's Las Vegas Sphere residency. I was responsible for developing and implementing the large-scale waterfall simulation setup used throughout the opening sequence of the show",
+	  tags: ['Houdini', 'Large-scale', 'Fluid Simulations'],
+	  gradient: 'linear-gradient(135deg,#0F2B38 0%,#12151C 55%,#1D5E6E 100%)',
+	  dir: 'kenny_chesney_2026',
+	  thumbnail: "waterfall_001.gif",
+	  vimeoId: "", // Set your Vimeo Video ID here (e.g. "123456789")
+	  media: [
+		'waterfall_002.gif',
+		'waterfall_003.gif',
+	  ],
+  },
   {
     id: 'return-of-the-she-king',
     title: 'Return of the She-King',

@@ -513,7 +513,14 @@ section{
   line-height:1.65;
   color:var(--fog);
   margin-bottom:auto;
-  padding-bottom:22px;
+  padding-bottom:8px;
+}
+.lab-link{
+
+}
+.lab-icon{
+	width: 64px;
+	height: 64px;
 }
 .lab-params{
   border-top:1px solid var(--line);

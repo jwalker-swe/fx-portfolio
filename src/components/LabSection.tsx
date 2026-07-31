@@ -21,6 +21,11 @@ export default function LabSection() {
             <div className="lab-tag mono">{project.status}</div>
             <h4 className="lab-title">{project.title}</h4>
             <p className="lab-desc">{project.description}</p>
+			{project.link ? (
+				<a className="lab-link" href={project.link}>
+					<img className="lab-icon" src='/icons/github/GitHub_Lockup_White.svg'/>
+				</a>
+			): null }
             <div className="lab-params mono">
               {project.params.map((param) => (
                 <div key={param.label}>

@@ -4,6 +4,8 @@ import type { PlayProject } from '../data/projects'
 interface CarouselItem {
   src: string
   isVideo: boolean
+  isVimeo?: boolean
+  thumbSrc?: string
 }
 
 function isVideoFile(filename: string) {
@@ -12,12 +14,32 @@ function isVideoFile(filename: string) {
 
 function buildItems(project: PlayProject): CarouselItem[] {
   const items: CarouselItem[] = []
-  if (project.dir && project.thumbnail) {
+  const vimeoId = project.vimeoId?.trim()
+
+  if (vimeoId) {
+    const vimeoUrl = vimeoId.startsWith('http')
+      ? vimeoId
+      : `https://player.vimeo.com/video/${vimeoId}?autoplay=1&title=0&byline=0&portrait=0`
+
+    const thumb = project.dir && project.thumbnail
+      ? `/personal_projects/${project.dir}/thumbnail/${encodeURIComponent(project.thumbnail)}`
+      : undefined
+
+    items.push({
+      src: vimeoUrl,
+      isVideo: true,
+      isVimeo: true,
+      thumbSrc: thumb,
+    })
+  }
+
+  if (project.dir && project.thumbnail && !vimeoId) {
     items.push({
       src: `/personal_projects/${project.dir}/thumbnail/${encodeURIComponent(project.thumbnail)}`,
       isVideo: isVideoFile(project.thumbnail),
     })
   }
+
   for (const f of project.media ?? []) {
     items.push({
       src: `/personal_projects/${project.dir}/${encodeURIComponent(f)}`,
@@ -70,7 +92,17 @@ export default function PlayCarousel({ project, onClose }: Props) {
 
         {/* Main viewer */}
         <div className="play-modal-viewer" style={{ background: project.gradient }}>
-          {active.isVideo ? (
+          {active?.isVimeo ? (
+            <iframe
+              key={active.src}
+              className="play-modal-media"
+              src={active.src}
+              title={project.title}
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              style={{ border: 0 }}
+            />
+          ) : active?.isVideo ? (
             <video
               key={active.src}
               className="play-modal-media"
@@ -78,15 +110,16 @@ export default function PlayCarousel({ project, onClose }: Props) {
               controls
               autoPlay
               playsInline
+              preload="auto"
             />
-          ) : (
+          ) : active ? (
             <img
               key={active.src}
               className="play-modal-media"
               src={active.src}
               alt={project.title}
             />
-          )}
+          ) : null}
 
           {current > 0 && (
             <button className="play-modal-arrow left" onClick={() => setCurrent((c) => c - 1)}>
@@ -109,7 +142,13 @@ export default function PlayCarousel({ project, onClose }: Props) {
                 className={`play-strip-item${i === current ? ' active' : ''}`}
                 onClick={() => setCurrent(i)}
               >
-                {item.isVideo ? (
+                {item.isVimeo ? (
+                  item.thumbSrc ? (
+                    <img src={item.thumbSrc} alt="" />
+                  ) : (
+                    <div className="play-strip-vimeo mono">Vimeo</div>
+                  )
+                ) : item.isVideo ? (
                   <video src={item.src} preload="metadata" muted playsInline />
                 ) : (
                   <img src={item.src} alt="" />

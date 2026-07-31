@@ -10,6 +10,10 @@ function isVideoFile(filename: string) {
   return /\.(mp4|mov|webm)$/i.test(filename)
 }
 
+function isWebmFile(filename?: string) {
+  return !!filename && /\.webm$/i.test(filename)
+}
+
 function thumbnailSrc(project: PlayProject) {
   if (!project.dir || !project.thumbnail) return null
   return `/personal_projects/${project.dir}/thumbnail/${encodeURIComponent(project.thumbnail)}`
@@ -20,6 +24,49 @@ export default function Play() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+  }, [])
+
+  // Preload any .webm files found in thumbnail or media array across playProjects
+  useEffect(() => {
+    const webmUrls: string[] = []
+
+    for (const project of playProjects) {
+      if (!project.dir) continue
+
+      if (isWebmFile(project.thumbnail)) {
+        const thumbUrl = thumbnailSrc(project)
+        if (thumbUrl) webmUrls.push(thumbUrl)
+      }
+
+      if (project.media) {
+        for (const file of project.media) {
+          if (isWebmFile(file)) {
+            webmUrls.push(`/personal_projects/${project.dir}/${encodeURIComponent(file)}`)
+          }
+        }
+      }
+    }
+
+    const createdLinks: HTMLLinkElement[] = []
+    webmUrls.forEach((url) => {
+      if (!document.querySelector(`link[rel="preload"][href="${url}"]`)) {
+        const link = document.createElement('link')
+        link.rel = 'preload'
+        link.as = 'video'
+        link.type = 'video/webm'
+        link.href = url
+        document.head.appendChild(link)
+        createdLinks.push(link)
+      }
+    })
+
+    return () => {
+      createdLinks.forEach((link) => {
+        if (link.parentNode) {
+          link.parentNode.removeChild(link)
+        }
+      })
+    }
   }, [])
 
   // lock body scroll while carousel is open
@@ -40,8 +87,7 @@ export default function Play() {
         <div className="project-eyebrow mono">Personal Work</div>
         <h1 className="play-title">Play</h1>
         <p className="play-sub">
-          Side projects, experiments, and tools built for fun or to scratch a technical itch — outside
-          of client work and production pipelines.
+          Non-standard format projects, side projects, experiments, and tools built for production or fun.
         </p>
       </div>
 
@@ -64,6 +110,7 @@ export default function Play() {
                     muted
                     loop
                     playsInline
+                    preload="auto"
                   />
                 ) : src ? (
                   <img className="play-card-video" src={src} alt={project.title} />
