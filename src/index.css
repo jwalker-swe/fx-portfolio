@@ -862,6 +862,38 @@ footer{
   background:var(--line);
   border-top:1px solid var(--line);
 }
+.play-grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border-top:1px solid var(--line);
+}
+.play-more-cta{
+  margin-top:48px;
+  display:flex;
+  justify-content:center;
+}
+.play-more-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--current);
+  border:1px solid var(--line-strong);
+  padding:14px 28px;
+  text-decoration:none;
+  transition:all 0.2s ease;
+}
+.play-more-link:hover{
+  border-color:var(--current);
+  background:rgba(47,212,175,0.08);
+  color:var(--paper);
+  transform:translateY(-1px);
+}
 .play-card{
   background:var(--ink);
   display:flex;
@@ -1109,7 +1141,7 @@ footer{
 
 @media (max-width:900px){
   .play-header{padding:120px 24px 0;}
-  .play-grid-wrap{grid-template-columns:1fr;}
+  .play-grid-wrap, .play-grid-3{grid-template-columns:1fr;}
   .play-modal{padding:0;}
   .play-modal-window{border:none;max-height:100vh;}
   .play-modal-arrow{width:36px;height:36px;font-size:14px;}
