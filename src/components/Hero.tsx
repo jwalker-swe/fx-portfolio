@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type Vec3 = [number, number, number]
 type Edge = [number, number]
@@ -55,6 +55,15 @@ function rotate(p: Vec3, ax: number, ay: number): Vec3 {
 
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 80)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -195,7 +204,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="scroll-cue mono">
+      <div className={`scroll-cue mono${scrolled ? ' is-hidden' : ''}`}>
         <span className="ln" />
         Scroll
       </div>

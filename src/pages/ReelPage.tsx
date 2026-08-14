@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Grain from '../components/Grain'
 import Nav from '../components/Nav'
 import Reveal from '../components/Reveal'
@@ -122,12 +123,12 @@ export default function ReelPage() {
               </p>
 
               <div className="reel-placeholder-actions">
-                <a href="/#lab" className="reel-action-btn mono">
+                <Link to="/#lab" className="reel-action-btn mono">
                   Explore Lab R&amp;D →
-                </a>
-                <a href="/play" className="reel-action-btn secondary mono">
+                </Link>
+                <Link to="/play" className="reel-action-btn secondary mono">
                   View Personal Projects →
-                </a>
+                </Link>
               </div>
             </Reveal>
           )}

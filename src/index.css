@@ -163,8 +163,31 @@ a{color:inherit;text-decoration:none;}
   gap:12px;
   transform:rotate(90deg) translateY(0);
   transform-origin:right bottom;
+  transition:opacity 0.6s ease;
 }
-.scroll-cue .ln{width:32px;height:1px;background:var(--fog);}
+.scroll-cue.is-hidden{opacity:0;pointer-events:none;}
+.scroll-cue .ln{
+  position:relative;
+  width:32px;height:1px;
+  background:var(--line-strong);
+}
+.scroll-cue .ln::after{
+  content:'';
+  position:absolute;
+  top:50%;left:0;
+  width:5px;height:5px;
+  margin-top:-2.5px;
+  border-radius:50%;
+  background:var(--ember);
+  box-shadow:0 0 8px 1px var(--ember);
+  animation:scroll-cue-travel 1.8s ease-in-out infinite;
+}
+@keyframes scroll-cue-travel{
+  0%{left:0;opacity:0;}
+  20%{opacity:1;}
+  80%{opacity:1;}
+  100%{left:27px;opacity:0;}
+}
 
 /* ---------- SECTION SHELL ---------- */
 section{
@@ -774,6 +797,25 @@ section{
   color:var(--fog);
 }
 .contact-links a:hover{color:var(--current);}
+.contact-email-wrap{position:relative;}
+.contact-copied-toast{
+  position:absolute;
+  left:0;bottom:calc(100% + 10px);
+  white-space:nowrap;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.04em;
+  text-transform:none;
+  color:var(--ink);
+  background:var(--paper);
+  padding:6px 10px;
+  border-radius:4px;
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(4px);
+  transition:opacity 0.2s ease, transform 0.2s ease;
+}
+.contact-copied-toast:not(:empty){opacity:1;transform:translateY(0);}
 footer{
   font-family:'IBM Plex Mono',monospace;
   font-size:11px;
@@ -1805,7 +1847,27 @@ footer{
   .motion-grid{grid-template-columns:1fr;}
   .about-wrap{grid-template-columns:1fr;gap:48px;}
   .section-note{text-align:left;}
-  .scroll-cue{display:none;}
+  .scroll-cue{
+    right:auto;
+    left:50%;
+    bottom:22px;
+    flex-direction:column-reverse;
+    gap:8px;
+    transform:translateX(-50%);
+    transform-origin:center;
+  }
+  .scroll-cue .ln{width:1px;height:22px;}
+  .scroll-cue .ln::after{
+    top:0;left:50%;
+    margin-top:0;margin-left:-2.5px;
+    animation:scroll-cue-travel-v 1.8s ease-in-out infinite;
+  }
+  @keyframes scroll-cue-travel-v{
+    0%{top:0;opacity:0;}
+    20%{opacity:1;}
+    80%{opacity:1;}
+    100%{top:17px;opacity:0;}
+  }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -1818,4 +1880,5 @@ footer{
   .work-visual .tile-img{transform:none;transition:none;}
   .work-grid-overlay{transition:none;}
   .work-grid-badge-icon{animation:none;}
+  .scroll-cue .ln::after{animation:none;opacity:1;}
 }

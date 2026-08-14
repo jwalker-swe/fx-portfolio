@@ -26,9 +26,9 @@ export default function ProjectPage() {
       <Nav />
 
       <div className="project-header">
-        <a className="project-back" href="/#motion">
+        <Link className="project-back" to="/#work">
           ← Motion &amp; Design Work
-        </a>
+        </Link>
         <div className="project-eyebrow mono">{project.type}</div>
         <h1 className="project-title">{project.shortTitle}</h1>
         <p className="project-brief">{project.brief}</p>
