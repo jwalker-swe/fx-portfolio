@@ -162,21 +162,21 @@ export const motionProjects: MotionProject[] = [
 
 export const labProjects: LabProject[] = [
   {
-    id: 'flip-beach-wave',
+    id: 'procedural-building-destruction',
     status: 'In Progress',
-    title: 'FLIP Beach Wave Pipeline',
+    title: 'Procedural Building & Destruction Toolset',
     description:
-      'A procedural pipeline for generating breaking beach waves, working through interior mesh integrity issues in the surfacing pass to get clean, production-ready meshes off a raw particle sim.',
-	link: null,
+      "A procedural building generation and destruction authoring toolset for Unreal Engine, inspired by Embark Studios' workflow for The Finals published by SideFX. Generates procedural modular structures and authors hierarchy-aware destruction setups for real-time engine deployment.",
+    link: null,
     params: [
-      { label: 'SOLVER', value: 'FLIP' },
-      { label: 'SURFACE', value: 'PARTICLE FLUID SURFACE' },
-      { label: 'STATUS', value: 'SURFACING FIXES' },
+      { label: 'STACK', value: 'HOUDINI → UNREAL ENGINE' },
+      { label: 'REFERENCE', value: 'EMBARK STUDIOS / THE FINALS' },
+      { label: 'STATUS', value: 'PIPELINE AUTHORING' },
     ],
   },
   {
     id: 'procedural-tree-growth',
-    status: 'Prototype',
+    status: 'In Progress',
     title: 'Procedural Tree Growth',
     description:
       "A Houdini growth toolset inspired by Weta's Lumberjack, exploring space colonization against explicit light-rig approaches for believable branching structure.",
@@ -231,6 +231,7 @@ export const skills: string[] = [
 ]
 
 export const VIMEO_FX_REEL_ID = '438942927'
+export const VIMEO_TECH_ART_REEL_ID = '' // set this to enable the Technical Art Reel embed
 export const VIMEO_MOTION_REEL_ID = '' // set this to enable the Motion Reel button
 
 export interface PlayProject {

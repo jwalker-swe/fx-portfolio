@@ -5,9 +5,10 @@ export default function Nav() {
         J.
       </a>
       <div className="nav-links">
-        <a href="/#work">FX Work</a>
-        <a href="/#play">Play</a>
-        <a href="/#lab">Lab</a>
+        <a href="/">Home</a>
+        <a href="/reel">Reels</a>
+        <a href="/play">Play</a>
+        <a href="/lab">Lab</a>
         <a href="/#about">About</a>
         <a href="/#contact">Contact</a>
       </div>

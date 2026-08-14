@@ -14,7 +14,7 @@ export default function AboutSection() {
       <div className="about-wrap">
         <Reveal className="about-text">
           <p>
-            I&apos;m a <strong>Senior FX Artist and 3D Motion Designer</strong> with roughly ten
+            I&apos;m a <strong>Senior FX Artist and Technical Director</strong> with roughly ten
             years split between simulation-driven FX for feature film and shorter-form 3D motion
             work — building the moments audiences don&apos;t consciously notice, and the ones
             designed to grab them immediately.
